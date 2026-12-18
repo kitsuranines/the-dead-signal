@@ -178,7 +178,7 @@ export function createWorld() {
     [31.2, 29.5, "cable_tree"], [27.0, 32.2, "cable_tree"], [22.2, 32.0, "cable_tree"],
     [31.5, 24.2, "cable_tree"], [25.8, 21.2, "cable_tree"], [20.5, 26.2, "cable_tree"],
     [14.2, 25.0, "cable_tree"], [9.5, 24.2, "cable_tree"], [8.5, 20.5, "cable_tree"],
-    [17.5, 19.2, "autumn_tree"], [14.0, 12.2, "autumn_tree"], [22.5, 11.2, "autumn_tree"],
+    [14.2, 18.2, "autumn_tree"], [14.0, 12.2, "autumn_tree"], [22.5, 11.2, "autumn_tree"],
     [11.2, 15.2, "autumn_tree"], [10.5, 9.2, "autumn_tree"], [8.2, 10.8, "autumn_tree"],
   ];
   trees.forEach(([tx, ty, kind]) => {

@@ -47,9 +47,8 @@ html, body {
 #crt-overlay.crt-on {
   opacity: 1;
   background:
-    linear-gradient(rgba(18, 16, 20, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
-    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(4, 5, 9, 0.72) 100%);
-  background-size: 100% 3px, 100% 100%;
+    linear-gradient(rgba(18, 16, 20, 0) 50%, rgba(0, 0, 0, 0.14) 50%);
+  background-size: 100% 3px;
 }
 
 .hidden {
