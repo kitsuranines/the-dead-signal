@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE DEAD SIGNAL — The Static Hollow</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230b0e16'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='11' fill='%23ff9e1b'/%3E%3Cellipse cx='16' cy='16' rx='4.5' ry='8' fill='%23fff0b8'/%3E%3Crect x='15' y='8' width='2' height='16' fill='%23160802'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="480" height="270"></canvas>
+    <div id="crt-overlay" class="crt-on"></div>
+
+    <!-- Minimal Gothic HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="bar-group">
+          <span class="bar-label">VITALITY</span>
+          <div class="bar-track"><div id="hp-fill" class="bar-fill hp"></div></div>
+        </div>
+        <div class="bar-group">
+          <span class="bar-label">FOXFIRE</span>
+          <div class="bar-track"><div id="fire-fill" class="bar-fill fire"></div></div>
+        </div>
+        <div id="zone-banner" class="zone-label">THE CRT MIRE</div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="shrine-counter">
+          <span class="eye-icon" id="seal-0"></span>
+          <span class="eye-icon" id="seal-1"></span>
+          <span class="eye-icon" id="seal-2"></span>
+          <span id="shrine-text">0 / 3 SIGNALS</span>
+        </div>
+        <div class="hud-buttons">
+          <button id="btn-crt" class="icon-btn" title="Toggle CRT Scanlines (C)">CRT</button>
+          <button id="btn-mute" class="icon-btn" title="Toggle Audio (M)">SFX</button>
+        </div>
+      </div>
+
+      <div id="interact-prompt" class="hidden"></div>
+      <div id="lore-toast" class="hidden"></div>
+
+      <div id="controls-hint">
+        <span><b>WASD</b> Move</span>
+        <span><b>LMB / J</b> Kick Combo</span>
+        <span><b>RMB / K / F</b> Foxfire</span>
+        <span><b>SHIFT</b> Step</span>
+        <span><b>E</b> Tune / Inspect</span>
+      </div>
+    </div>
+
+    <!-- CRT Shrine Tuner Mini-Game -->
+    <div id="tuner-modal" class="overlay-modal hidden">
+      <div class="tuner-box">
+        <div class="tuner-header">
+          <span id="tuner-title">CURSED BROADCAST SHRINE</span>
+          <span id="tuner-freq">00.0 MHz</span>
+        </div>
+        <canvas id="tuner-canvas" width="260" height="96"></canvas>
+        <div class="tuner-bar-wrap">
+          <div class="tuner-lock-track"><div id="tuner-lock-fill"></div></div>
+        </div>
+        <div class="tuner-controls">
+          <input id="tuner-slider" type="range" min="0" max="100" step="0.5" value="20" />
+          <div class="tuner-hint">Hold <b>A / D</b> or drag dial to align the amber signal &middot; <b>ESC</b> to step back</div>
+          <div id="tuner-warning" class="tuner-warning">STATIC BROADCASTING — SOMETHING IS LISTENING</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="screen-overlay">
+      <div class="screen-card">
+        <div class="eyebrow">A STATIC HOLLOW HORROR</div>
+        <h1 class="game-title">THE DEAD SIGNAL</h1>
+        <p class="subtitle">
+          Dead broadcasts rot in the mire beneath the Cathedral Spire.<br />
+          Tune the three cursed CRT shrines to unseal the gate&mdash;and survive what the static wakes.
+        </p>
+        <button id="btn-play" class="primary-btn">ENTER THE HOLLOW</button>
+        <div class="title-controls">
+          WASD Move &bull; LMB / J Kick Combo &bull; RMB / K / F Foxfire &bull; Shift Step &bull; E Tune / Inspect
+        </div>
+      </div>
+    </div>
+
+    <!-- Death Screen -->
+    <div id="death-screen" class="screen-overlay hidden">
+      <div class="screen-card danger">
+        <div class="eyebrow">SIGNAL LOST</div>
+        <h2 class="screen-title">CONSUMED BY STATIC</h2>
+        <p class="subtitle">The Hollow swallowed your frequency. The cathedral spire still hums in the fog.</p>
+        <button id="btn-retry" class="primary-btn">TUNE BACK IN</button>
+      </div>
+    </div>
+
+    <!-- Victory / Vertical Slice Ending Screen -->
+    <div id="victory-screen" class="screen-overlay hidden">
+      <div class="screen-card victory">
+        <div class="eyebrow">GATE UNSEALED &mdash; END OF ACT I</div>
+        <h2 class="screen-title">BEYOND THE STATIC</h2>
+        <p class="subtitle" id="victory-text">
+          All three amber eyes burn open above the Cathedral steps. As the wrought-iron gate groans apart,
+          a warm golden hum spills from the nave&mdash;and every dead screen in the Hollow turns to watch Nines step inside.
+        </p>
+        <div id="victory-stats" class="stats-line"></div>
+        <button id="btn-replay" class="primary-btn">WALK THE HOLLOW AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
